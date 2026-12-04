@@ -70,7 +70,7 @@ function useSvg(parts) {
 }
 
 function header(extra) {
-  return `<div class="top"><a href="index.html">${extra ? "← " + t("all") : t("sub")}</a><button class="lang" id="lang">${t("lang")}</button></div>`;
+  return `<div class="top"><a href="index.html">${extra ? "← " + t("title") : t("sub")}</a><button class="lang" id="lang">${t("lang")}</button></div>`;
 }
 
 function renderMat(m) {
@@ -90,6 +90,9 @@ function renderMat(m) {
     <div class="chips"><span class="chip">${t("sample")}: <b><bdi>Ø${m.sample.d} × ${m.sample.l} mm</bdi></b></span><span class="chip">${t("weight")}: <b><bdi>${m.kg.toFixed(2)} kg</bdi></b></span><span class="chip">${t("density")}: <b><bdi>${m.rho} g/cm³</bdi></b></span></div></div>
     ${disc(m, true)}</div></header>
   <main>
+   <section class="card"><h2>${t("overview")}</h2><p>${esc(m.fact[L])}</p>
+    <h3 class="h3">${t("apps")}</h3><div class="chips2">${m.apps[L].map(x => `<span>${esc(x)}</span>`).join("")}</div>
+    <div class="grid2" style="margin-top:12px"><div class="ok"><b>${t("choose")}</b><p>${esc(m.choose[L])}</p></div><div class="no"><b>${t("avoid")}</b><p>${esc(m.avoid[L])}</p></div></div></section>
    <div class="grid2">
     <section class="card"><h2>${t("map")}</h2><p class="note">${t("mapNote")}</p><div class="fig" id="map"><svg></svg></div></section>
     <section class="card"><h2>${t("props")}</h2>
@@ -98,35 +101,70 @@ function renderMat(m) {
      ${m.hard !== "-" ? `<div class="gauge"><div class="lbl"><span>${t("hard")}</span><b>${esc(m.hard)}</b></div></div>` : ""}
      ${anyStd ? `<p class="note">${t("std")}</p>` : ""}</section>
    </div>
-   <section class="card use"><h2>${t("use")}</h2>${m.use.part.length ? "" : `<span class="stamp" style="color:var(--acc)">${t("notUsed")}</span>`}
-    ${useSvg(m.use.part)}<p>${esc(m.use[L])}</p><div class="fact"><b>${t("fact")}:</b> ${esc(m.fact[L])}</div></section>
    <div class="grid2">
     <section class="card"><h2>${t("chem")}</h2><div class="chem">${m.chem.map(([s, v]) => `<div class="el"><span class="sym">${s}</span><div class="track"><div class="fill" data-w="${v / cmax * 100}"></div></div><span class="v">${v}</span></div>`).join("")}</div></section>
     <section class="card"><h2>${t("heat")}</h2><div class="heat">${hs}</div><p style="margin:10px 0 0"><b>${t("cond")}:</b> ${esc(m.cond[L])}</p></section>
    </div>
-   <section class="card"><h2>${t("cert")}</h2><p>${esc(m.cert)}</p>
-    <h2 style="margin-top:12px">${t("bought")}</h2>${m.buy ? `<p>${esc(m.buy[L])}</p>` : ""}
-    <div class="btns">${m.shop ? `<a class="btn" href="${window.SHOP}">${t("openMap")}</a>` : ""}<a class="btn ghost" href="${m.pdf}">${t("pdf")}</a><a class="btn ghost" href="index.html">${t("all")}</a></div></section>
-   <p class="foot">MENG 410 · Team 4 · King Abdulaziz University</p>
+   <section class="card"><h2>${t("cert")}</h2><p>${esc(m.cert)}</p><div class="btns"><a class="btn ghost" href="${m.pdf}">${t("pdf")}</a></div></section>
+   <section class="card"><h2>${t("shopsT")}</h2>${m.buy ? `<p class="note">${esc(m.buy[L])}</p>` : ""}<p class="note">${t("shopNote")}</p>
+    <div class="shops">${m.shops.map(k => `<a class="shop" href="${window.SHOPS[k].url}"><span>${esc(window.SHOPS[k][L])}</span><b>${L === "ar" ? "الخريطة" : "Map"} ↗</b></a>`).join("")}</div></section>
+   <section class="card use"><h2>${t("team")}</h2>${m.use.part.length ? "" : `<span class="stamp" style="color:var(--acc)">${t("notUsed")}</span>`}
+    ${useSvg(m.use.part)}<p>${esc(m.use[L])}</p><div class="btns"><a class="btn ghost" href="projects.html">${t("projects")} →</a></div></section>
+   <p class="foot"><a href="projects.html">${t("madeBy")}</a><br>${t("updated")}</p>
   </main>`;
 }
 
 function renderIndex() {
   document.title = t("title");
   const rows = M.map(m => `<tr><td><a href="${m.id}.html">${esc(m.name)}</a></td><td class="n">${m.rho}</td><td class="n">${m.uts.v}${m.uts.std ? "*" : ""}</td><td class="n">${m.ys.v ?? "-"}${m.ys.std ? "*" : ""}</td><td class="n">${m.el.v ?? "~0"}${m.el.std ? "*" : ""}</td><td class="n">${Math.round(spec(m))}</td></tr>`).join("");
+  const guide = [
+   [{en:"Shafts, gears, axles", ar:"أعمدة، تروس، محاور"}, "c45e", "aisi4140"],
+   [{en:"Housings, machine bases", ar:"أغطية وقواعد الآلات"}, "cast-iron", null],
+   [{en:"Welded frames, plates", ar:"هياكل ملحومة وألواح"}, "a36", null],
+   [{en:"Wet, food or dusty parts (no rust)", ar:"قطع مع ماء أو أكل أو غبار (بدون صدأ)"}, "ss304", null],
+   [{en:"Light parts, moving frames", ar:"قطع خفيفة وهياكل متحركة"}, "alu6082", null]];
+  const nm = id => { const m = M.find(x => x.id === id); return `<a href="${id}.html">${esc(m.name)}</a>`; };
   document.getElementById("app").innerHTML = `
-  <header class="hero">${header(false)}<div class="pass" style="grid-template-columns:1fr"><div><span class="stamp">6 MATERIALS</span><h1>${t("title")}</h1><div class="std">${t("intro")}</div></div></div></header>
+  <header class="hero">${header(false)}<div class="pass" style="grid-template-columns:1fr"><div><span class="stamp">6 MATERIALS · REAL CERTIFICATES</span><h1>${t("title")}</h1><div class="std">${t("refSub")}</div></div></div></header>
   <main>
    <section class="tiles">${M.map(m => `<a class="tile" href="${m.id}.html">${disc(m, false)}<b>${esc(m.name)}</b><span>${m.fam[L]}</span></a>`).join("")}</section>
+   <section class="card"><h2>${t("guide")}</h2><div class="scroll"><table class="tbl">${guide.map(([p, a, b]) => `<tr><td>${p[L]}</td><td>${nm(a)}${b ? " · " + nm(b) : ""}</td></tr>`).join("")}</table></div></section>
    <section class="card"><h2>${t("map")}</h2><p class="note">${t("mapNote")}</p><div class="fig" id="map"><svg></svg></div></section>
    <section class="card"><h2>${t("all")}</h2><div class="scroll"><table class="tbl"><tr><th></th><th>${t("density")}<br>g/cm³</th><th>${t("uts")}<br>MPa</th><th>${t("ys")}<br>MPa</th><th>${t("el")}<br>%</th><th>${t("spec")}</th></tr>${rows}</table></div><p class="note">${t("std")}</p></section>
-   <p class="foot">MENG 410 · Team 4 · King Abdulaziz University</p>
+   <section class="card"><h2>${t("shopsT")}</h2><p class="note">${t("shopNote")}</p><div class="shops">${Object.values(window.SHOPS).map(s => `<a class="shop" href="${s.url}"><span>${esc(s[L])}</span><b>${L === "ar" ? "الخريطة" : "Map"} ↗</b></a>`).join("")}</div></section>
+   <a class="card teamcard" href="projects.html"><div><span class="stamp" style="color:var(--acc)">TEAM 4</span><h2 style="margin-top:8px">${t("projects")}</h2><p class="note" style="margin:4px 0 0">${t("madeBy")}</p></div><b>${t("open")} →</b></a>
+   <p class="foot">${t("madeBy")}<br>${t("updated")}</p>
+  </main>`;
+}
+
+const P = [
+ { code:"P2", period:{en:"16 Sep to 22 Oct 2026",ar:"16 سبتمبر إلى 22 أكتوبر 2026"}, title:{en:"Three-Stage Helical Speed Reducer", ar:"صندوق تروس حلزوني بثلاث مراحل"},
+   sum:{en:["Client brief: reduce 1500 rpm to 50 rpm (30:1) and transmit 7.5 kW in three stages.","Four options were compared with a KTDA. The three-stage helical gearbox won with 810 points.","Baldor 15 kW motor, helical gears with modules 2.5, 3 and 5 mm (29/90, 26/81, 23/71 teeth).","C45E shafts and gears, SKF 6207, 6308, 6312 and 6217 bearings, cast iron A48 housing, A36 baseplate.","Hand calculations checked with MITCalc and SolidWorks Simulation. Estimated cost 6,664 SAR (prices of Oct 2026)."],
+        ar:["المطلوب: تخفيض السرعة من 1500 إلى 50 لفة/دقيقة (30:1) ونقل 7.5 كيلوواط على ثلاث مراحل.","قارنّا أربعة خيارات بطريقة KTDA، وفاز صندوق التروس الحلزوني بثلاث مراحل بـ 810 نقطة.","موتور Baldor بقدرة 15 كيلوواط، وتروس حلزونية بموديول 2.5 و3 و5 مم (29/90، 26/81، 23/71 سن).","أعمدة وتروس C45E، ورولمانات SKF 6207 و6308 و6312 و6217، وغطاء حديد زهر A48، وقاعدة A36.","الحسابات اليدوية تحققنا منها بـ MITCalc ومحاكاة SolidWorks. التكلفة التقديرية 6,664 ريال (أسعار أكتوبر 2026)."]},
+   files:[["P2_Final_Report_Team4.pdf",{en:"Final report (PDF)",ar:"التقرير النهائي (PDF)"}],["P2_Final_Presentation_Team4.pdf",{en:"Final presentation (PDF)",ar:"العرض النهائي (PDF)"}],["P2_Final_Poster_Team4.pdf",{en:"Final poster (PDF)",ar:"البوستر النهائي (PDF)"}]] },
+ { code:"P3", period:{en:"Oct to Dec 2026 (final presentation 6 Dec 2026)",ar:"أكتوبر إلى ديسمبر 2026 (العرض النهائي 6 ديسمبر 2026)"}, title:{en:"Hajj Pebble Bag Machine", ar:"آلة تعبئة حصى الجمرات"},
+   sum:{en:["A machine that sorts new gravel and fills bags of 7 pebbles (8 to 18 mm) for Hajj pilgrims.","Target: at least 350 bags per hour, which is 2,450 pebbles per hour.","An inclined rotating drum screen (Ø600 × 1800 mm, 4°, 22 rpm) made of perforated stainless steel 304 sorts the stones.","A gearmotor and a spur gear pair (m = 3 mm, 20/75 teeth) turn the drum. A ready sensor, counter and solenoid gate put 7 pebbles in each bag.","Estimated cost 9,030 SAR (Nov 2026) plus the gearmotor quote."],
+        ar:["آلة تفرز الحصى الجديد وتعبّي أكياس فيها 7 حصيات (8 إلى 18 مم) لحجاج بيت الله.","الهدف: 350 كيس في الساعة على الأقل، يعني 2,450 حصاة في الساعة.","درم دوّار مائل (قطر 600 مم وطول 1800 مم، ميل 4°، 22 لفة/دقيقة) من ستانلس 304 مثقب يفرز الحصى.","موتور مع مخفض وزوج تروس عدلة (موديول 3 مم، 20/75 سن) يدوّرون الدرم. حساس وعداد وبوابة كهربائية جاهزة تحط 7 حصيات في كل كيس.","التكلفة التقديرية 9,030 ريال (نوفمبر 2026) بالإضافة لعرض سعر الموتور."]},
+   files:[] }];
+
+function renderProjects() {
+  document.title = t("projects") + " | Team 4";
+  const T4 = window.TEAM;
+  document.getElementById("app").innerHTML = `
+  <header class="hero">${header(true)}<div class="pass" style="grid-template-columns:1fr"><div><span class="stamp">MENG 410 · KAU</span><h1>${t("projects")}</h1><div class="std">${t("madeBy")}</div></div></div></header>
+  <main>
+   <section class="card"><h2>${t("members")}</h2><p class="note">${t("supervisor")}: <b>${T4.supervisor}</b></p>
+    <div class="team">${T4.members.map((n, i) => `<div class="mem${i === 0 ? " lead" : ""}"><span>${i + 1}</span><b>${esc(n)}</b>${i === 0 ? `<em>${t("leader")}</em>` : ""}</div>`).join("")}</div></section>
+   ${P.map(p => `<section class="card"><span class="stamp" style="color:var(--acc)">${p.code}</span><h2 style="margin-top:8px">${p.title[L]}</h2><p class="note">${t("period")}: ${p.period[L]}</p>
+    <h3 class="h3">${t("summary")}</h3><ul class="sum">${p.sum[L].map(s => `<li>${esc(s)}</li>`).join("")}</ul>
+    <h3 class="h3">${t("files")}</h3>${p.files.length ? `<div class="btns">${p.files.map(([f, n]) => `<a class="btn ghost" href="files/${f}">${n[L]}</a>`).join("")}</div>` : `<p class="note">${t("soon")}</p>`}</section>`).join("")}
+   <p class="foot">${t("madeBy")}<br>${t("updated")}</p>
   </main>`;
 }
 
 function render() {
   root.lang = L; root.dir = L === "ar" ? "rtl" : "ltr";
-  cur ? renderMat(cur) : renderIndex();
+  document.body.dataset.m === "projects" ? renderProjects() : cur ? renderMat(cur) : renderIndex();
   const mp = document.getElementById("map");
   if (mp) { const draw = () => mapSvg(mp, cur && cur.id); draw(); new ResizeObserver(draw).observe(mp); }
   requestAnimationFrame(() => setTimeout(() => document.querySelectorAll(".fill").forEach(f => f.style.width = f.dataset.w + "%"), 60));
