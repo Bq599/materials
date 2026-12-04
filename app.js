@@ -91,12 +91,15 @@ function renderMat(m) {
     <div class="chips"><span class="chip">${t("sample")}: <b><bdi>Ø${m.sample.d} × ${m.sample.l} mm</bdi></b></span><span class="chip">${t("weight")}: <b><bdi>${m.kg.toFixed(2)} kg</bdi></b></span><span class="chip">${t("density")}: <b><bdi>${m.rho} g/cm³</bdi></b></span></div></div>
     ${disc(m, true)}</div></header>
   <main>
-   <section class="card"><h2>${t("overview")}</h2><p>${esc(m.fact[L])}</p>
+   <nav class="card matnav" aria-label="${t("allMats")}"><div class="mn-head"><b>${t("switchMat")}</b><a class="btn" href="index.html">${t("allMats")} ${L === "ar" ? "←" : "→"}</a></div>
+   <div class="pills">${M.map(x => `<a class="pill${x === m ? " on" : ""}" href="${x.id}.html"${x === m ? ' aria-current="page"' : ""}><i style="background:${x.color}"></i>${esc(x.name)}</a>`).join("")}</div>
+   <div class="jump">${[["s-over","overview"],["s-props","props"],["s-cert","cert"],["s-buy","shopsT"]].map(([i,k]) => `<a href="#${i}">${t(k)}</a>`).join("")}</div></nav>
+   <section class="card" id="s-over"><h2>${t("overview")}</h2><p>${esc(m.fact[L])}</p>
     <h3 class="h3">${t("apps")}</h3><div class="chips2">${m.apps[L].map(x => `<span>${esc(x)}</span>`).join("")}</div>
     <div class="grid2" style="margin-top:12px"><div class="ok"><b>${t("choose")}</b><p>${esc(m.choose[L])}</p></div><div class="no"><b>${t("avoid")}</b><p>${esc(m.avoid[L])}</p></div></div></section>
    <div class="grid2">
     <section class="card"><h2>${t("map")}</h2><p class="note">${t("mapNote")}</p><div class="fig" id="map"><svg></svg></div></section>
-    <section class="card"><h2>${t("props")}</h2>
+    <section class="card" id="s-props"><h2>${t("props")}</h2>
      ${gauge(t("uts"), m.uts.v, maxUts, m.uts.txt, m.uts.std)}${gauge(t("ys"), m.ys.v, maxYs, m.ys.txt, m.ys.std)}${gauge(t("el"), m.el.v, maxEl, m.el.txt, m.el.std)}
      ${gauge(t("spec"), spec(m), spec(specRank[0]), "#" + rank + "/6 · " + Math.round(spec(m)) + " MPa/(g/cm³)")}
      ${m.hard !== "-" ? `<div class="gauge"><div class="lbl"><span>${t("hard")}</span><b>${esc(m.hard)}</b></div></div>` : ""}
@@ -106,11 +109,13 @@ function renderMat(m) {
     <section class="card"><h2>${t("chem")}</h2><div class="chem">${m.chem.map(([s, v]) => `<div class="el"><span class="sym">${s}</span><div class="track"><div class="fill" data-w="${v / cmax * 100}"></div></div><span class="v">${v}</span></div>`).join("")}</div></section>
     <section class="card"><h2>${t("heat")}</h2><div class="heat">${hs}</div><p style="margin:10px 0 0"><b>${t("cond")}:</b> ${esc(m.cond[L])}</p></section>
    </div>
-   <section class="card"><h2>${t("cert")}</h2><p>${esc(m.cert)}</p><div class="btns"><a class="btn ghost" href="${m.pdf}">${t("pdf")}</a></div></section>
-   <section class="card"><h2>${t("shopsT")}</h2>${m.buy ? `<p class="note">${esc(m.buy[L])}</p>` : ""}<p class="note">${t("shopNote")}</p>
+   <section class="card" id="s-cert"><h2>${t("cert")}</h2><p>${esc(m.cert)}</p><div class="btns"><a class="btn ghost" href="${m.pdf}">${t("pdf")}</a></div></section>
+   <section class="card" id="s-buy"><h2>${t("shopsT")}</h2>${m.buy ? `<p class="note">${esc(m.buy[L])}</p>` : ""}<p class="note">${t("shopNote")}</p>
     <div class="shops">${m.shops.map(k => `<a class="shop" href="${window.SHOPS[k].url}"><span>${esc(window.SHOPS[k][L])}</span><b>${L === "ar" ? "الخريطة" : "Map"} ↗</b></a>`).join("")}</div></section>
    <section class="card use"><h2>${t("team")}</h2>${m.use.part.length ? "" : `<span class="stamp" style="color:var(--acc)">${t("notUsed")}</span>`}
     ${useSvg(m.use.part)}<p>${esc(m.use[L])}</p><div class="btns"><a class="btn ghost" href="projects.html">${t("projects")} →</a></div></section>
+   ${(() => { const i = M.indexOf(m), p = M[(i + 5) % 6], n = M[(i + 1) % 6]; return `<nav class="pn"><a class="card" href="${p.id}.html"><small>${t("prev")}</small><b>${esc(p.name)}</b></a><a class="card" href="${n.id}.html"><small>${t("next")}</small><b>${esc(n.name)}</b></a></nav>`; })()}
+   <a class="fab" href="index.html"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M1 1h6v6H1zM9 1h6v6H9zM1 9h6v6H1zM9 9h6v6H9z"/></svg>${t("allMats")}</a>
    <p class="foot"><a href="projects.html">${t("madeBy")}</a><br>${t("credit")}<br>${t("updated")}</p>
   </main>`;
 }
