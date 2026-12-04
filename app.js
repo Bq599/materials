@@ -87,6 +87,7 @@ function renderMat(m) {
   <header class="hero">${header(true)}
    <div class="pass"><div><span class="stamp">MATERIAL ${m.no} / 6</span>
     <h1>${esc(m.name)}</h1><div class="std"><bdi>${esc(m.std)}</bdi> · ${m.fam[L]}</div>
+<div class="by">${t("byline")}</div>
     <div class="chips"><span class="chip">${t("sample")}: <b><bdi>Ø${m.sample.d} × ${m.sample.l} mm</bdi></b></span><span class="chip">${t("weight")}: <b><bdi>${m.kg.toFixed(2)} kg</bdi></b></span><span class="chip">${t("density")}: <b><bdi>${m.rho} g/cm³</bdi></b></span></div></div>
     ${disc(m, true)}</div></header>
   <main>
@@ -125,7 +126,7 @@ function renderIndex() {
    [{en:"Light parts, moving frames", ar:"قطع خفيفة وهياكل متحركة"}, "alu6082", null]];
   const nm = id => { const m = M.find(x => x.id === id); return `<a href="${id}.html">${esc(m.name)}</a>`; };
   document.getElementById("app").innerHTML = `
-  <header class="hero">${header(false)}<div class="pass" style="grid-template-columns:1fr"><div><span class="stamp">6 MATERIALS · REAL CERTIFICATES</span><h1>${t("title")}</h1><div class="std">${t("refSub")}</div></div></div></header>
+  <header class="hero">${header(false)}<div class="pass" style="grid-template-columns:1fr"><div><span class="stamp">6 MATERIALS · REAL CERTIFICATES</span><h1>${t("title")}</h1><div class="std">${t("refSub")}</div><div class="by">${t("byline")}</div></div></div></header>
   <main>
    <section class="tiles">${M.map(m => `<a class="tile" href="${m.id}.html">${disc(m, false)}<b>${esc(m.name)}</b><span>${m.fam[L]}</span></a>`).join("")}</section>
    <section class="card"><h2>${t("guide")}</h2><div class="scroll"><table class="tbl">${guide.map(([p, a, b]) => `<tr><td>${p[L]}</td><td>${nm(a)}${b ? " · " + nm(b) : ""}</td></tr>`).join("")}</table></div></section>
@@ -154,7 +155,7 @@ function renderProjects() {
   document.title = t("projects") + " | Team 4";
   const T4 = window.TEAM;
   document.getElementById("app").innerHTML = `
-  <header class="hero">${header(true)}<div class="pass" style="grid-template-columns:1fr"><div><span class="stamp">MENG 410 · KAU</span><h1>${t("projects")}</h1><div class="std">${t("madeBy")}</div></div></div></header>
+  <header class="hero">${header(true)}<div class="pass" style="grid-template-columns:1fr"><div><span class="stamp">MENG 410 · KAU</span><h1>${t("projects")}</h1><div class="std">${t("madeBy")}</div><div class="by">${t("byline")}</div></div></div></header>
   <main>
    <section class="card"><h2>${t("members")}</h2><p class="note">${t("supervisor")}: <b>${T4.supervisor}</b></p>
     <div class="team">${T4.members.map((n, i) => `<div class="mem${i === 0 ? " lead" : ""}"><span>${i + 1}</span><div><b>${esc(n)}</b><small>ID ${T4.ids[i]}</small></div>${i === 0 ? `<em>${t("leader")}</em>` : ""}</div>`).join("")}</div></section>

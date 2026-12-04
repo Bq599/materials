@@ -81,3 +81,5 @@ html[dir=rtl] .heat .hrow>span:first-child{text-align:left}
 .sum{margin:0;padding-inline-start:20px}.sum li{margin:4px 0}
 .vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}.vids figure{margin:0}.vids video{width:100%;border-radius:10px;background:#000;display:block}.vids figcaption{font-size:13px;color:var(--mut);margin-top:4px}
 .mem small{display:block;font-size:12px;color:var(--mut)}
+
+.hero .by{margin-top:8px;font-size:13px;font-weight:700;color:#E0592A;letter-spacing:.3px}
