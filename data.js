@@ -4,6 +4,7 @@ window.SHOPS = {
  nafie:{en:"Al-Nafie Steel Co., Al-Khumrah, Jeddah",ar:"شركة النافع للحديد، الخمرة، جدة",url:"https://www.google.com/maps/search/?api=1&query=Al-Nafie+Steel+Al-Khumrah+Jeddah"}
 };
 window.TEAM = {supervisor:"Prof. Nidal H. Abu-Hamdeh", leader:"Baraa Mahrouqi",
+ ids:["2243587","2235628","2236549","2238674","2237159","2338484","2237049","2139139"],
  members:["Baraa Mahrouqi","Muhammad Al-Subaie","Abdulmajeed Al-Zahrani","Muhammad Atef","Bader Al-Harbi","Yazeed Babgi","Amjad Hawsawi","Saleh Alasal"]};
 window.MATS = [
  { id:"c45e", apps:{en:["Shafts and axles","Gears and pinions","Spindles","Bolts and studs","Crankshafts"],ar:["أعمدة ومحاور","تروس","عواميد دوران","مسامير وبراغي","أعمدة مرفقية"]}, choose:{en:"You need a strong, cheap steel for shafts and gears that can be hardened.",ar:"تحتاج صلب قوي ورخيص للأعمدة والتروس ويقبل التقسية."}, avoid:{en:"The part must resist rust or must be welded a lot.",ar:"القطعة لازم تقاوم الصدأ أو فيها لحام كثير."}, cond:{en:"Delivered hot rolled; quenched and tempered before machining.",ar:"يُورَّد مدرفلا على الساخن، ويُقسّى ويُراجَع قبل التشغيل."}, no:1, name:"C45E (Ck45)", fam:{en:"Carbon steel",ar:"صلب كربوني"}, color:"#5B7FA6",
