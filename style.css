@@ -82,7 +82,7 @@ html[dir=rtl] .heat .hrow>span:first-child{text-align:left}
 .vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}.vids figure{margin:0}.vids video{width:100%;border-radius:10px;background:#000;display:block}.vids figcaption{font-size:13px;color:var(--mut);margin-top:4px}
 .mem small{display:block;font-size:12px;color:var(--mut)}
 
-.hero .by{margin-top:8px;font-size:13px;font-weight:700;color:#E0592A;letter-spacing:.3px}
+
 html{scroll-behavior:smooth}section[id]{scroll-margin-top:12px}
 .matnav{display:grid;gap:12px}
 .mn-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
@@ -101,3 +101,8 @@ html{scroll-behavior:smooth}section[id]{scroll-margin-top:12px}
 .fab:focus-visible,.pill:focus-visible,.pn a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 main:has(.pn){padding-bottom:84px}
 .paid{display:grid;gap:2px;border:1.5px solid var(--acc);border-radius:10px;padding:10px 14px;margin:8px 0 12px}.paid b{color:var(--acc)}
+.credit{margin-top:12px;display:grid;gap:3px;border-inline-start:4px solid #E0592A;padding-inline-start:12px}
+.credit .c1{font-size:18px;color:#fff}.credit .c1 b{color:#FFB08E;font-weight:800}
+.credit .c2{font-size:16px;color:#C9D3E6}.credit .c2 b{color:#fff}
+.credit .c3{font-size:14px;font-weight:700;color:#FFB08E;text-decoration:none;margin-top:2px}.credit .c3:hover{text-decoration:underline}
+.teamcard.top{border:2px solid var(--acc)}.teamcard .pl{margin:8px 0 4px;padding-inline-start:18px;display:grid;gap:2px}.teamcard .pl b{color:var(--acc)}
