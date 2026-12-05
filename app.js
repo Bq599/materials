@@ -110,7 +110,7 @@ function renderMat(m) {
     <section class="card"><h2>${t("heat")}</h2><div class="heat">${hs}</div><p style="margin:10px 0 0"><b>${t("cond")}:</b> ${esc(m.cond[L])}</p></section>
    </div>
    <section class="card" id="s-cert"><h2>${t("cert")}</h2><p>${esc(m.cert)}</p><div class="btns"><a class="btn ghost" href="${m.pdf}">${t("pdf")}</a></div></section>
-   <section class="card" id="s-buy"><h2>${t("shopsT")}</h2>${m.buy ? `<p class="note">${esc(m.buy[L])}</p>` : ""}${window.PAID && window.PAID[m.id] ? `<div class="paid"><b>${t("paidT")}</b><span><bdi>${window.PAID[m.id][0].toFixed(2)} SAR</bdi> ${t("paidPre")}</span><span>${t("paidNet")} <bdi>${window.PAID[m.id][1].toFixed(2)} SAR</bdi></span></div>` : ""}<p class="note">${t("shopNote")}</p>
+   <section class="card" id="s-buy"><h2>${t("shopsT")}</h2>${m.buy ? `<p class="note">${esc(m.buy[L])}</p>` : ""}${window.PAID && window.PAID[m.id] ? (q => `<div class="paid"><b>${t("paidT")} · ${q.src[L]}</b><span><bdi>${q.p.toFixed(2)} SAR</bdi> ${t("paidPre")}</span><span>${q.how[L]} <bdi>${q.n.toFixed(2)} SAR</bdi></span></div>`)(window.PAID[m.id]) : ""}<p class="note">${t("shopNote")}</p>
     <div class="shops">${m.shops.map(k => `<a class="shop" href="${window.SHOPS[k].url}"><span>${esc(window.SHOPS[k][L])}</span><b>${L === "ar" ? "الخريطة" : "Map"} ↗</b></a>`).join("")}</div></section>
    <section class="card use"><h2>${t("team")}</h2>${m.use.part.length ? "" : `<span class="stamp" style="color:var(--acc)">${t("notUsed")}</span>`}
     ${useSvg(m.use.part)}<p>${esc(m.use[L])}</p><div class="btns"><a class="btn ghost" href="projects.html">${t("projects")} →</a></div></section>
