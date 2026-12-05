@@ -103,6 +103,6 @@ main:has(.pn){padding-bottom:84px}
 .paid{display:grid;gap:2px;border:1.5px solid var(--acc);border-radius:10px;padding:10px 14px;margin:8px 0 12px}.paid b{color:var(--acc)}
 .credit{margin-top:12px;display:grid;gap:3px;border-inline-start:4px solid #E0592A;padding-inline-start:12px}
 .credit .c1{font-size:18px;color:#fff}.credit .c1 b{color:#FFB08E;font-weight:800}
-.credit .c2{font-size:16px;color:#C9D3E6}.credit .c2 b{color:#fff}
+.credit .c2{font-size:18px;color:#C9D3E6}.credit .c2 b{color:#fff;font-weight:800}
 .credit .c3{font-size:14px;font-weight:700;color:#FFB08E;text-decoration:none;margin-top:2px}.credit .c3:hover{text-decoration:underline}
 .teamcard.top{border:2px solid var(--acc)}.teamcard .pl{margin:8px 0 4px;padding-inline-start:18px;display:grid;gap:2px}.teamcard .pl b{color:var(--acc)}

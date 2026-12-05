@@ -71,8 +71,8 @@ function useSvg(parts) {
 
 function credit(link = true) {
 const T4 = window.TEAM, ar = L === "ar";
-return `<div class="credit"><div class="c1">${ar ? "إعداد" : "By"} <b>${ar ? "براء محروقي" : esc(T4.leader)}</b> · ${ar ? "قائد الفريق 4" : "Team 4 leader"}</div>
-<div class="c2">${t("supervisor")}: <b><bdi>${esc(T4.supervisor)}</bdi></b></div>${link ? `<a class="c3" href="projects.html">${t("projects")} ${ar ? "←" : "→"}</a>` : ""}</div>`;
+return `<div class="credit"><div class="c2">${t("supervisor")}: <b><bdi>${esc(T4.supervisor)}</bdi></b></div>
+<div class="c1">${ar ? "إعداد" : "By"} <b>${ar ? "براء محروقي" : esc(T4.leader)}</b> · ${ar ? "قائد الفريق 4" : "Team 4 leader"}</div>${link ? `<a class="c3" href="projects.html">${t("projects")} ${ar ? "←" : "→"}</a>` : ""}</div>`;
 }
 
 function header(extra) {
